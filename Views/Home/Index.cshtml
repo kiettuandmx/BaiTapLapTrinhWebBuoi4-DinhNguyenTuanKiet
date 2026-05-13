@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "TodoList";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/todo.css" asp-append-version="true" />
+}
+
+<section class="todo-page">
+    <header class="todo-hero">
+        <p class="todo-kicker">Bài tập vận dụng 2</p>
+        <h1 class="todo-title">DANH SÁCH CÔNG VIỆC</h1>
+        <button type="button" class="todo-link-button" id="createTaskButton">Tạo mới công việc</button>
+    </header>
+
+    <div class="todo-table-wrap">
+        <table class="todo-table" aria-label="Danh sách công việc">
+            <thead>
+                <tr>
+                    <th scope="col">Mã công việc</th>
+                    <th scope="col">Tên công việc</th>
+                    <th scope="col">Trạng thái hoàn thành</th>
+                    <th scope="col">Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="taskTableBody"></tbody>
+        </table>
+    </div>
+</section>
+
+<div class="todo-modal" id="taskModal" hidden>
+    <div class="todo-modal__backdrop" data-close-modal></div>
+    <div class="todo-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+        <div class="todo-modal__header">
+            <h2 class="todo-modal__title" id="taskModalTitle">Tạo mới công việc</h2>
+            <button type="button" class="todo-icon-button" aria-label="Đóng" data-close-modal>&times;</button>
+        </div>
+
+        <form id="taskForm" class="todo-form">
+            <input type="hidden" id="taskId" />
+
+            <label class="todo-field">
+                <span class="todo-field__label">Tên công việc</span>
+                <input type="text" id="taskName" class="todo-input" maxlength="120" />
+            </label>
+
+            <label class="todo-checkbox-field">
+                <input type="checkbox" id="taskCompleted" class="todo-checkbox-input" />
+                <span>Đã hoàn thành</span>
+            </label>
+
+            <p class="todo-form__error" id="taskFormError" hidden>Vui lòng nhập tên công việc.</p>
+
+            <div class="todo-form__actions">
+                <button type="button" class="todo-secondary-button" data-close-modal>Huỷ</button>
+                <button type="submit" class="todo-primary-button">Lưu công việc</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="todo-modal" id="detailModal" hidden>
+    <div class="todo-modal__backdrop" data-close-detail-modal></div>
+    <div class="todo-modal__dialog todo-modal__dialog--compact" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+        <div class="todo-modal__header">
+            <h2 class="todo-modal__title" id="detailModalTitle">Chi tiết công việc</h2>
+            <button type="button" class="todo-icon-button" aria-label="Đóng" data-close-detail-modal>&times;</button>
+        </div>
+
+        <dl class="todo-detail-list">
+            <div class="todo-detail-list__row">
+                <dt>Mã công việc</dt>
+                <dd id="detailTaskId"></dd>
+            </div>
+            <div class="todo-detail-list__row">
+                <dt>Tên công việc</dt>
+                <dd id="detailTaskName"></dd>
+            </div>
+            <div class="todo-detail-list__row">
+                <dt>Trạng thái</dt>
+                <dd id="detailTaskStatus"></dd>
+            </div>
+        </dl>
+
+        <div class="todo-form__actions">
+            <button type="button" class="todo-primary-button" data-close-detail-modal>Đóng</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/todo.js" asp-append-version="true"></script>
+}
